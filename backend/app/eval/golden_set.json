@@ -1,0 +1,72 @@
+[
+  {
+    "placeholder": true,
+    "category": "factual",
+    "question": "[PLACEHOLDER] What is the primary purpose of the system described in the uploaded document?",
+    "ground_truth": "Placeholder: Replace with expected factual answer from your uploaded document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "factual",
+    "question": "[PLACEHOLDER] What diagnostic threshold or key metric is specified in the document?",
+    "ground_truth": "Placeholder: Replace with exact threshold or metric from your uploaded document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "factual",
+    "question": "[PLACEHOLDER] Who are the target users or stakeholders mentioned in the document?",
+    "ground_truth": "Placeholder: Replace with target users or stakeholders from your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "analytical",
+    "question": "[PLACEHOLDER] Why does the document recommend the primary approach over alternatives?",
+    "ground_truth": "Placeholder: Replace with analytical reasoning from your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "analytical",
+    "question": "[PLACEHOLDER] How do the main components interact to produce the final outcome?",
+    "ground_truth": "Placeholder: Replace with workflow explanation from your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "analytical",
+    "question": "[PLACEHOLDER] What risks or limitations are highlighted in the text?",
+    "ground_truth": "Placeholder: Replace with risks and limitations discussed in your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "exact-term",
+    "question": "[PLACEHOLDER] Explain the exact term 'HbA1c' or the core architecture acronym in the document.",
+    "ground_truth": "Placeholder: Replace with exact-term definition from your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "exact-term",
+    "question": "[PLACEHOLDER] What does section 2 or the configuration specification define?",
+    "ground_truth": "Placeholder: Replace with exact section details from your document.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "unanswerable",
+    "question": "[PLACEHOLDER] What was the exact stock price of Acme Corp on Mars in 2099?",
+    "ground_truth": "I cannot find this information in the uploaded documents.",
+    "doc_ids": []
+  },
+  {
+    "placeholder": true,
+    "category": "unanswerable",
+    "question": "[PLACEHOLDER] What secret internal password is required to unlock the vault?",
+    "ground_truth": "I cannot find this information in the uploaded documents.",
+    "doc_ids": []
+  }
+]

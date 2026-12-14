@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: intelliquery
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: ENVIRONMENT
+        value: production
+      - key: CONFIDENCE_HIGH_SIM
+        value: "0.55"
+      - key: CONFIDENCE_MEDIUM_SIM
+        value: "0.35"
+    healthCheckPath: /

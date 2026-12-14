@@ -1,0 +1,16 @@
+CS301: Distributed Systems Syllabus (Fall 2026)
+
+1. Course Overview and Instructor
+CS301 covers fault tolerance, consensus protocols (Raft and Paxos), distributed transactions, replication, and eventual consistency. Instructor: Dr. Elena Vance (Office Hours: Mondays 2:00 PM - 4:00 PM in Gates Hall 412).
+
+2. Grading Breakdown
+Final grades are computed as follows: Programming Assignments (40%), Midterm Exam (25%), Final Project (25%), and Weekly Quizzes (10%). A minimum score of 60% on the programming assignments is required to pass the course.
+
+3. Late Submission and Regrade Procedure
+To request a regrade on an assignment or exam:
+Step 1: Submit a written regrade request on Gradescope within 7 calendar days of grade release.
+Step 2: Cite the exact rubric item and explain the discrepancy in 200 words or fewer.
+Late programming submissions incur a 10% penalty per 24 hours, up to a maximum of 48 hours.
+
+4. Consensus Protocols: Raft vs Paxos
+In CS301, Raft is taught as a leader-based consensus algorithm decomposed into leader election, log replication, and safety, whereas Multi-Paxos optimizes round-trips by electing a stable leader across instances. Both tolerate f failures with 2f + 1 replicas.

@@ -1,0 +1,17 @@
+AeroWatch Pro X2 Smartwatch User Manual
+
+1. Hardware Specifications and Battery
+The AeroWatch Pro X2 features a 1.43-inch AMOLED display with 466x466 resolution and sapphire crystal glass. Battery life is rated for 14 days in standard mode and 36 hours with continuous dual-band GPS tracking. The watch is water-resistant up to 5 ATM (50 meters).
+
+2. Pairing and Initial Setup Procedure
+To pair your AeroWatch Pro X2 with a smartphone:
+Step 1: Hold the top-right crown button for 3 seconds until the pairing QR code appears.
+Step 2: Open the AeroHealth mobile app (iOS 15+ or Android 11+) and tap Add Device.
+Step 3: Scan the QR code on the watch face and confirm the 6-digit Bluetooth passkey.
+Step 4: Allow notification and health-sync permissions to complete setup.
+
+3. Health Sensors and Alerts
+The optical PPG sensor samples heart rate every 5 minutes and triggers a high-heart-rate alert if resting BPM exceeds 120 for 10 consecutive minutes. Blood oxygen (SpO2) tracking runs automatically during sleep.
+
+4. AeroWatch Pro X2 vs AeroWatch Lite Comparison
+Compared to the AeroWatch Lite (7-day battery, aluminum bezel, 3 ATM water resistance, single-band GPS), the Pro X2 doubles battery life to 14 days, upgrades to a titanium bezel and 5 ATM water resistance, and adds dual-band GPS.
