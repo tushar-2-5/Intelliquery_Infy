@@ -18,7 +18,7 @@ Knowledge workers frequently need accurate, verifiable answers across private PD
 
 - Unit tests (`test_chunking.py`, `test_hybrid.py`, `test_confidence.py`) verify chunk determinism/overlap, RRF math, and confidence/abstention thresholds.
 - Multi-domain E2E suite (`backend/tests/e2e/`) covers ingestion, factual, procedural, comparative, ambiguity, multi-turn memory, domain isolation, voice-text parity, and transparency source matching (see `E2E_RESULTS.md`).
-- Optimization added `retry_with_backoff()`, tightened `clarify-v1.2`, externalized confidence thresholds to `config.py`, and added `scripts/benchmark_chunking.py` and `scripts/benchmark_confidence.py` (see `data/optimization_log.md`).
+- Optimization added `retry_with_backoff()`, tightened `clarify-v1.2`, externalized confidence thresholds to `config.py`, and evaluated the 10-item multi-domain `golden_set.json` (`faithfulness: 0.50`, `answer_relevancy: 0.8994`, `context_precision: 1.0`; see `data/optimization_log.md`).
 
 ## 4. Known Limitations & Future Enhancements
 
