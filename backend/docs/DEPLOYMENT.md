@@ -9,7 +9,7 @@ Configure these in **Render Dashboard -> Environment** (or via `render.yaml` Blu
 | `GROQ_API_KEY` | Yes (Secret) | — | Groq API key for LLM inference |
 | `JWT_SECRET` | Yes (Secret) | — | Random 64-char hex secret for signing JWTs |
 | `ENVIRONMENT` | Yes | `production` | Sets `Secure` flag on `httpOnly` refresh cookie |
-| `LLM_MODEL` | No | `llama-3.1-8b-instant` | Active Groq model ID |
+| `LLM_MODEL` | No | `openai/gpt-oss-20b` | Active Groq model ID |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | No | `15` | Short-lived access token TTL |
 | `REFRESH_TOKEN_EXPIRE_DAYS` | No | `7` | Refresh token TTL |
 | `FRONTEND_ORIGIN` | No | `""` | Only needed for split-origin deployments; leave unset for single-container Render |

@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     environment: str = "development"  # "development" or "production"
     groq_api_key: str = Field(..., min_length=1)
-    llm_model: str = "llama-3.1-8b-instant"
+    llm_model: str = "openai/gpt-oss-20b"
     embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chunk_size: int = 512
     chunk_overlap: int = 50
