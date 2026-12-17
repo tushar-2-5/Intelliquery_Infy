@@ -1,7 +1,11 @@
 # IntelliQuery Live Demo Script (~8 Minutes)
 
+> **Cold-start note:** If demoing after the app has been idle, allow **30–60 seconds** for the free-tier Render instance to wake up before starting the script.
+
+**Live URL:** https://intelliquery-infy-ae10.onrender.com
+
 1. **Register & Login (1 min)**:
-   - Open `http://localhost:7860` (redirects to `/login`).
+   - Open `https://intelliquery-infy-ae10.onrender.com` (redirects to `/login`).
    - Click **Sign up**, register a new account, and land on the ChatGPT-style workspace.
 2. **Multi-Domain Document Upload (1 min)**:
    - Drag and drop an HR policy PDF and a Product Manual PDF into the upload zone / sidebar `+`.
