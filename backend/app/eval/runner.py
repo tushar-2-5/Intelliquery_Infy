@@ -71,9 +71,18 @@ def _append_eval_history(record: Dict[str, Any]) -> None:
 def run_evaluation(job_id: str) -> Dict[str, Any]:
     """Run RAGAS evaluation in batches of 5 with 2s delay and save results."""
     from datasets import Dataset
-    from langchain_community.embeddings import HuggingFaceEmbeddings
+    from langchain_core.embeddings import Embeddings
     from ragas import RunConfig, evaluate
     from ragas.metrics import answer_relevancy, context_precision, faithfulness
+
+    from app.core import embeddings as iq_embeddings
+
+    class _IntelliQueryEmbeddings(Embeddings):
+        def embed_documents(self, texts: List[str]) -> List[List[float]]:
+            return iq_embeddings.embed(texts)
+
+        def embed_query(self, text: str) -> List[float]:
+            return iq_embeddings.embed([text])[0]
 
     settings = get_settings()
     golden = load_golden_set()
@@ -97,7 +106,7 @@ def run_evaluation(job_id: str) -> Dict[str, Any]:
         )
 
     ragas_llm = _GroqRagasLLM(model_name=settings.llm_model, api_key=settings.groq_api_key)
-    ragas_embeddings = HuggingFaceEmbeddings(model_name=settings.embed_model)
+    ragas_embeddings = _IntelliQueryEmbeddings()
 
     batch_size = 5
     faith_scores: List[float] = []

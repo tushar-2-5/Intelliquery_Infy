@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import datetime, timezone
+import gc
 from pathlib import Path
 from typing import List
 import uuid
@@ -56,42 +57,51 @@ async def _update_doc_row(
 
 
 async def _process_document_background(doc_id: str, file_path: Path, filename: str) -> None:
-    """Run parse -> chunk -> batch embed -> upsert -> BM25 rebuild in worker threads."""
+    """Run parse -> chunk -> incremental batch embed & upsert -> BM25 rebuild."""
     try:
         await _update_doc_row(doc_id, status_val="parsing", progress=10)
 
         pages = await asyncio.to_thread(ingestion.parse_document, file_path)
         chunks = await asyncio.to_thread(chunking.chunk_pages, pages, doc_id, filename)
+        del pages
+        gc.collect()
+
         if not chunks:
             raise ValueError("Document produced zero chunks.")
 
         await _update_doc_row(doc_id, status_val="embedding", progress=25)
 
-        batch_size = 32
-        all_vectors: List[List[float]] = []
-        total_batches = max(1, (len(chunks) + batch_size - 1) // batch_size)
+        batch_size = 8
+        total_chunks = len(chunks)
+        total_batches = max(1, (total_chunks + batch_size - 1) // batch_size)
 
         for batch_idx in range(total_batches):
-            batch_texts = [
-                c["text"]
-                for c in chunks[batch_idx * batch_size : (batch_idx + 1) * batch_size]
-            ]
-            vecs = await asyncio.to_thread(embeddings.embed, batch_texts)
-            all_vectors.extend(vecs)
+            batch_chunks = chunks[batch_idx * batch_size : (batch_idx + 1) * batch_size]
+            batch_texts = [c["text"] for c in batch_chunks]
+            batch_vecs = await asyncio.to_thread(embeddings.embed, batch_texts, batch_size)
+            await asyncio.to_thread(vectorstore.add_chunks, batch_chunks, batch_vecs)
+            del batch_vecs, batch_texts, batch_chunks
+            gc.collect()
             progress = 25 + int(((batch_idx + 1) / total_batches) * 65)
             await _update_doc_row(doc_id, progress=min(progress, 90))
 
-        await asyncio.to_thread(vectorstore.add_chunks, chunks, all_vectors)
+        del chunks
+        gc.collect()
+
         await asyncio.to_thread(rebuild_bm25_from_store)
+        gc.collect()
 
         await _update_doc_row(
             doc_id,
             status_val="ready",
             progress=100,
-            num_chunks=len(chunks),
+            num_chunks=total_chunks,
         )
     except Exception as exc:
         await _update_doc_row(doc_id, status_val="failed", error=str(exc))
+    finally:
+        file_path.unlink(missing_ok=True)
+        gc.collect()
 
 
 def _to_response(doc: Document) -> DocumentStatusResponse:
@@ -132,10 +142,18 @@ async def upload_document(
     safe_name = Path(file.filename).name
     dest_path = Path("./data/uploads") / f"{doc_id}_{safe_name}"
 
-    content = await file.read()
-    if not content:
+    total_bytes = 0
+    with dest_path.open("wb") as out:
+        while True:
+            chunk = await file.read(65536)
+            if not chunk:
+                break
+            total_bytes += len(chunk)
+            out.write(chunk)
+    await file.close()
+    if total_bytes == 0:
+        dest_path.unlink(missing_ok=True)
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
-    dest_path.write_bytes(content)
 
     doc = Document(
         id=doc_id,
