@@ -60,7 +60,7 @@ IntelliQuery is a zero-cost, multi-user Intelligent Document Query System built 
 | **M1** | PDF/DOCX ingestion, deterministic chunking (`512/50`), `all-MiniLM-L6-v2` embeddings, ChromaDB | Complete |
 | **M2** | Hybrid BM25 + RRF retrieval, confidence scoring, abstention triggers, RAGAS integration | Complete |
 | **M3** | 5-agent orchestrator, SSE streaming, Web Speech voice I/O, ChatGPT-style Transparency UI | Complete |
-| **M4** | Multi-user JWT auth, private sessions, query analytics & gap detection, E2E suite, Render deploy | Complete (E2E suite written, pending full automated run) |
+| **M4** | Multi-user JWT auth, private sessions, query analytics & gap detection, E2E suite, Render deploy | Complete |
 
 ## Local Setup (Without Docker)
 
