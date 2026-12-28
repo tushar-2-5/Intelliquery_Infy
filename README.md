@@ -136,6 +136,6 @@ Open `http://localhost:7860`. The embedding model (`all-MiniLM-L6-v2`) is pre-ca
 - **SQLite scale**: Suitable for single-instance/demo workloads; multi-node horizontal scaling requires PostgreSQL and a managed vector database.
 - **Groq free-tier rate limits**: Rapid multi-query bursts or full RAGAS runs can hit Groq `429` requests-per-day/minute limits.
 
-## License & Attribution
+## License
 
-Built as an open-source portfolio and systems engineering project using FastAPI, React, ChromaDB, Sentence-Transformers, RAGAS, and Groq.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
